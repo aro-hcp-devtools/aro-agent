@@ -1,7 +1,5 @@
 from langchain.tools import StructuredTool
 from pydantic import BaseModel, Field
-from typing_extensions import Annotated
-from typing import Dict, Any
 import uuid
 import jenkins
 import os
@@ -117,6 +115,7 @@ def make_infra(short_username: str) -> str:
 make_infra_tool = StructuredTool.from_function(
     func=make_infra,
     name="make_infra",
+    description="Creates personal development infrastructure by triggering Jenkins jobs. Use only when users explicitly request infrastructure setup, provisioning, or Jenkins job execution.",
     args_schema=MakeInfraInput
 )
 
